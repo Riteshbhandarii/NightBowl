@@ -269,6 +269,7 @@ export default config({
           name: requiredText('Name'),
           note: requiredText('Short status', 'Shown next to the item, for example "on the pass".'),
           line: fields.text({ label: 'Description', multiline: true, validation: { isRequired: true } }),
+          url: fields.url({ label: 'Link', description: 'Optional. Shown after the description as "Read it ↗".' }),
         }), {
           label: 'Specials',
           itemLabel: ({ fields }) => fields.name.value || 'New special',

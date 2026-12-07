@@ -59,7 +59,10 @@ const anyDraft =
           {SPECIALS.items.map((it) => (
             <div class="item">
               <div class="row"><span class="name">{it.name}</span><span class="leader"></span><span class="tag">{it.note}</span></div>
-              <p class="desc">{it.line}</p>
+              <p class="desc">
+                {it.line}
+                {it.url && <>{' '}<a href={it.url} target="_blank" rel="noopener">Read it ↗</a></>}
+              </p>
             </div>
           ))}
         </div>
