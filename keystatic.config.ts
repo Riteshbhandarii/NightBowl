@@ -190,7 +190,7 @@ export default config({
         name: requiredText('Site name', 'Shown in the menu book and in search results.'),
         ownerName: requiredText('Portfolio owner name'),
         role: requiredText('Role line', 'Shown under your name on the front of the stall.'),
-        availability: requiredText('Availability line', 'Degree, graduation and location, shown on the front of the stall.'),
+        availability: requiredText('Availability line', 'Current or next role, degree and location, shown on the front of the stall.'),
         positioning: fields.text({ label: 'Positioning line', description: 'One sentence in your own voice, shown on the front of the stall.', multiline: true, validation: { isRequired: true } }),
         github: fields.url({ label: 'GitHub URL', validation: { isRequired: true } }),
         linkedin: fields.url({ label: 'LinkedIn URL', validation: { isRequired: true } }),

@@ -877,6 +877,8 @@ body.home-page.book-open { overflow: hidden; }
 .now-list li { padding: 22px 22px 24px; }
 .now-list h3 span { display: block; margin-top: 6px; font: 400 12px/1.4 var(--font-mono); letter-spacing: 0; color: var(--glow); }
 .now-list p { margin: 12px 0 0; color: var(--text-soft); font-size: 15px; }
+.now-list p a { color: var(--glow); text-decoration: none; border-bottom: 1px solid currentColor; }
+.now-list p a:hover { color: var(--text); }
 
 .home-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 64px; align-items: center; }
 .home-portrait {
