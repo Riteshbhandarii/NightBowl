@@ -34,9 +34,14 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 10px 22px;
+  margin-left: auto;
 }
 
+/* sits after the nav links; the header's 24px gap less 2px = the nav's own 22px */
+.reading-exit { flex: none; margin-left: -2px; white-space: nowrap; }
+
 .reading-header nav a,
+.reading-exit,
 .reading-back {
   font: 500 13px/1.4 var(--font-sans);
   color: var(--text-soft);
@@ -46,6 +51,7 @@
 
 .reading-header nav a:hover,
 .reading-header nav a[aria-current='page'],
+.reading-exit:hover,
 .reading-back:hover {
   color: var(--text);
 }
@@ -259,9 +265,22 @@
 .project-body blockquote { margin: 28px 0; padding-left: 20px; border-left: 2px solid var(--glow); color: var(--text-soft); }
 
 @media (max-width: 700px) {
-  .reading-header { align-items: flex-start; }
-  .reading-header nav { gap: 8px 14px; }
+  /* row 1: brand left, back link right; row 2: the section links, left-aligned, wrapping */
+  .reading-header { flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 6px 0; }
+  .reading-brand { order: 1; display: inline-flex; align-items: center; min-height: 44px; }
+  .reading-exit { order: 2; margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; }
+  .reading-exit::before { content: '\2190'; margin-right: 6px; }
+  .reading-header nav { order: 3; flex: 1 0 100%; justify-content: flex-start; gap: 0; margin-left: 0; }
+  .reading-header nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 5px; font-size: 12.5px; }
+  .reading-header nav a:first-child { margin-left: -5px; }
   .reading-main { padding-top: 56px; }
   .project-card-head { display: block; }
   .project-tag { display: block; margin-top: 8px; }
+}
+
+/* touch devices: comfortable hit areas without bloating the rows */
+@media (pointer: coarse) {
+  .project-links { gap: 0 14px; margin-top: 8px; }
+  .project-links a,
+  .reading-back { display: inline-flex; align-items: center; min-height: 40px; }
 }
