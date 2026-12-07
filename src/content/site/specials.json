@@ -3,13 +3,14 @@
   "items": [
     {
       "name": "Final-year thesis",
-      "note": "almost done",
-      "line": "A machine learning study of used car part prices. In final review with my supervisor."
+      "note": "plated",
+      "line": "A machine learning study of used car part prices. Done, graded, served.",
+      "url": "https://www.theseus.fi/handle/11111/407424"
     },
     {
-      "name": "CoRe research group",
+      "name": "Next shift",
       "note": "on the pass",
-      "line": "Student assistant since May 2026. Features and release tooling for an on-premises AI desktop app, internal tools that run local language models, and the GPU servers and edge devices under them."
+      "line": "Taking December off, then starting as an IT Trainee at Haaga-Helia in January. Master’s at LUT simmering for autumn."
     },
     {
       "name": "Fundamentals, deep track",

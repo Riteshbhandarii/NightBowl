@@ -4,12 +4,20 @@
   "intro": "The short version. Take it with you.",
   "rows": [
     {
-      "label": "Order",
-      "value": "Data Engineering and AI, B.Eng., Turku UAS. Graduating Jan 2027 (expected)"
+      "label": "Next order",
+      "value": "Master’s in Computational Engineering, LUT University, starting Aug 2027. Specialising in Data Science and AI"
     },
     {
-      "label": "Now",
-      "value": "Student assistant, CoRe (Cognitive Technologies Research Group), Turku UAS"
+      "label": "Order",
+      "value": "Data Engineering and AI, B.Eng., Turku UAS. Dec 2026"
+    },
+    {
+      "label": "Next shift",
+      "value": "IT Trainee, End User Services, Haaga-Helia University of Applied Sciences. Jan 2027 – Aug 2027, full-time"
+    },
+    {
+      "label": "Last shift",
+      "value": "Student assistant, CoRe (Cognitive Technologies Research Group), Turku UAS. May 2026 – Nov 2026"
     },
     {
       "label": "Based",
