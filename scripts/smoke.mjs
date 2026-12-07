@@ -285,8 +285,14 @@ await session(['--force-prefers-reduced-motion'], async (ctx) => {
         openerText: opener.textContent.trim(),
       };
     })()`);
-    await sleep(300);
-    opened.focused = await evaluate(`document.activeElement?.id === 'bookClose'`);
+    // MenuBook moves focus on a 260ms timer (after the open transition starts).
+    // A single read at 300ms left 40ms of slack, which a busy runner can miss,
+    // so poll; a dialog that never takes focus still fails after 2s.
+    opened.focused = false;
+    for (let i = 0; i < 20 && !opened.focused; i++) {
+      await sleep(100);
+      opened.focused = await evaluate(`document.activeElement?.id === 'bookClose'`);
+    }
     check('menu opens with content before the scene executes',
       opened.open && opened.active === 'menu' && opened.content > 0,
       JSON.stringify(opened));
