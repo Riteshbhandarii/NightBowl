@@ -234,7 +234,7 @@ img { max-width: 100%; }
   position: fixed;
   transform: translate(-50%, -100%);
   z-index: 11;
-  max-width: 230px;
+  max-width: min(230px, calc(100vw - 24px));
   padding: 7px 12px;
   border-radius: 13px 13px 13px 4px;
   background: rgba(247, 240, 226, 0.94);
@@ -901,6 +901,11 @@ body.home-page.book-open { overflow: hidden; }
 .site-foot a { color: var(--text-soft); text-decoration: none; transition: color 0.2s ease; }
 .site-foot a:hover { color: var(--text); }
 @media (max-width: 640px) { .site-foot-row { flex-direction: column; align-items: flex-start; } }
+@media (pointer: coarse) {
+  .site-foot-links { gap: 0 18px; }
+  .site-foot-links a, .home-more { display: inline-flex; align-items: center; min-height: 40px; }
+  .home-more { margin-top: 18px; }
+}
 
 /* sections ease in once as they arrive; never under reduced motion */
 .motion-ready .reveal { opacity: 0; transform: translateY(14px); filter: blur(6px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.7s ease; }
@@ -937,6 +942,16 @@ body.home-page.book-open { overflow: hidden; }
 .visitor-order button small { color: var(--text-soft) !important; }
 .visitor-order .visitor-order-skip { background: transparent !important; border-color: transparent !important; color: var(--text-soft) !important; }
 .hint { font: 500 12px/1.4 var(--font-sans) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--text-soft) !important; }
+/* phones: a compact order card that leaves the stall visible (placed after the overrides above) */
+@media (max-width: 480px) {
+  .visitor-order { padding: 14px !important; }
+  .visitor-order h2 { font-size: 17px !important; margin: 0 0 8px; }
+  .visitor-order-choices { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .visitor-order small, .visitor-order button small { font-size: 11px; }
+  .visitor-order button { padding: 8px 10px; }
+  .home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .home-actions a { justify-content: center; min-height: 46px; padding: 0 12px; }
+}
 .scene-focusing .visitor-order { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
 
 /* leaving the stall: its labels and panels step aside before the page arrives */

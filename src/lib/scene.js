@@ -1837,8 +1837,12 @@ export function initScene(canvas, onHotspot, opts = {}) {
       const off = _bubV.z > 1;
       b.el.style.display = off ? 'none' : '';
       if (off) continue;
-      b.el.style.left = (_bubV.x * 0.5 + 0.5) * window.innerWidth + 'px';
-      b.el.style.top = (-_bubV.y * 0.5 + 0.5) * window.innerHeight + 'px';
+      // keep the bubble on screen: it is centred on x and translated up by its full height
+      const half = b.el.offsetWidth / 2;
+      const bx = Math.max(half + 8, Math.min(window.innerWidth - half - 8, (_bubV.x * 0.5 + 0.5) * window.innerWidth));
+      const by = Math.max(b.el.offsetHeight + 8, (-_bubV.y * 0.5 + 0.5) * window.innerHeight);
+      b.el.style.left = bx + 'px';
+      b.el.style.top = by + 'px';
       b.el.style.opacity = String(Math.max(0, Math.min(1, Math.min(t, b.dur - t) / 0.35)));
     }
   }

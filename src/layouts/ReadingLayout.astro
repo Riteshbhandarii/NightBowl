@@ -24,8 +24,8 @@ const isCurrent = (prefix: string) => pathname === prefix || pathname.startsWith
       <a href="/log/" aria-current={isCurrent('/log') ? 'page' : undefined}>{NAVIGATION.log}</a>
       <a href="/bill/" aria-current={isCurrent('/bill') ? 'page' : undefined}>{NAVIGATION.bill}</a>
       {CONTACT.cv && <a href={CONTACT.cv} download>{NAVIGATION.cv}</a>}
-      <a href="/">Back to the stall</a>
     </nav>
+    <a class="reading-exit" href="/">Back to the stall</a>
   </header>
   <slot />
   <SiteFooter />
