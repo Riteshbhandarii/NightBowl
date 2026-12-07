@@ -1,7 +1,7 @@
 {
   "name": "NightBowl",
   "ownerName": "Ritesh Bhandari",
-  "role": "Data Engineering & AI graduate",
+  "role": "Data Engineering & AI student",
   "availability": "IT Trainee at Haaga-Helia from Jan 2027 · B.Eng., Turku UAS, Dec 2026 · Turku, Finland",
   "positioning": "I like the part of machine learning that comes after the demo.",
   "github": "https://github.com/Riteshbhandarii",
@@ -9,6 +9,6 @@
   "establishedYear": "2026",
   "coverLine": "open late",
   "coverPrompt": "tap to open",
-  "homeDescription": "Ritesh Bhandari, Data Engineering & AI graduate (Turku UAS), incoming IT Trainee at Haaga-Helia. Data pipelines, ML and local LLM tools, with case studies and a CV.",
+  "homeDescription": "Ritesh Bhandari, Data Engineering & AI student (Turku UAS), incoming IT Trainee at Haaga-Helia. Data pipelines, ML and local LLM tools, with case studies and a CV.",
   "draftStamp": "Work in progress."
 }
