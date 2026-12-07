@@ -570,13 +570,46 @@ await session([], async (ctx) => {
     replacementSeated && ['arrive', 'stepIn', 'sit', 'welcome'].every((phase) => turnoverPhases.has(phase)),
     [...turnoverPhases].join(','));
 
-  // the director is on a randomised timer, so poll rather than assume a moment
-  let spoke = false;
-  for (let i = 0; i < 90 && !spoke; i++) {
-    await sleep(500);
-    spoke = (await evaluate(`document.querySelectorAll('.say').length`)) > 0;
+  // The director is on a randomised timer, and it deliberately stays quiet while
+  // the counter is busy: a customer leaving or arriving, the cook refilling a
+  // bowl, or the cook owing the visitor a walk. The turnover just above leaves
+  // the room busy for most of a minute, so a fixed wall-clock window measured
+  // how long that took on this machine, not whether anyone talks. Count only
+  // the scene time during which the director was free to act. Its longest
+  // silence while free is a full beat plus the 11-21s rest before the next one
+  // (about 30s), so 40s of free time with no bubble means it is broken. The
+  // wall-clock cap still fails a director that is never allowed to act.
+  const DIRECTOR_FREE_BUDGET = 40; // scene seconds
+  const DIRECTOR_WALL_CAP = 240_000; // ms: back-to-back turnovers and refills can hold it for ~2 minutes
+  const talk = { spoke: false, free: 0, blockedBy: {} };
+  let lastTalkSample = null;
+  for (const startedAt = Date.now(); !talk.spoke && talk.free < DIRECTOR_FREE_BUDGET
+    && Date.now() - startedAt < DIRECTOR_WALL_CAP;) {
+    await sleep(250);
+    const sample = await evaluate(`(() => {
+      const state = window.__nightbowl.selfCheck(), order = state.visitorOrder;
+      const blocker = state.phase !== 'seated' ? 'not seated'
+        : state.turnover ? 'turnover'
+        : state.service ? 'service'
+        : order.status === 'serving' || order.clearing ? 'visitor service'
+        : order.status === 'queued' || order.clearQueued ? 'visitor queued'
+        : null;
+      return { spoke: document.querySelectorAll('.say').length > 0, blocker, time: state.sceneTime };
+    })()`);
+    talk.spoke = sample.spoke;
+    if (lastTalkSample) {
+      const dt = Math.max(0, sample.time - lastTalkSample.time);
+      if (!sample.blocker && !lastTalkSample.blocker) talk.free += dt;
+      else {
+        const why = sample.blocker || lastTalkSample.blocker;
+        talk.blockedBy[why] = (talk.blockedBy[why] || 0) + dt;
+      }
+    }
+    lastTalkSample = sample;
   }
-  check('the NPCs talk to each other', spoke, spoke ? '' : 'no speech bubble within 45s');
+  const blockedSummary = Object.entries(talk.blockedBy).map(([why, s]) => `${why} ${s.toFixed(1)}s`).join(', ') || 'none';
+  check('the NPCs talk to each other', talk.spoke, talk.spoke ? ''
+    : `no speech bubble after ${talk.free.toFixed(1)}s of free scene time (budget ${DIRECTOR_FREE_BUDGET}s); blocked by: ${blockedSummary}`);
 
   check('no uncaught exceptions', errors.length === 0, errors.slice(0, 2).join(' | '));
 });
